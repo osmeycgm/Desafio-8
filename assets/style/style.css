@@ -63,6 +63,7 @@
     font-size: 16px;
     background-color: #f8f8f8;
     transition: all 0.3s ease;
+
 }
 
 .btn {
@@ -94,6 +95,14 @@
     color: #ffffff;
 }
 
+.accordion {
+    display: none;
+}
+
+.accordion-button::after {
+    display: none !important;
+}
+
 .menu {
     color: white;
     background-image: url(/assets/img/fondo-bodyvertical.jpg);
@@ -115,11 +124,13 @@
     flex-direction: column;
     border-radius: 20px;
 }
+
 .menu-header {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 30px;
     margin: 0px 0px 80px 0px;
 }
+
 .menu-body {
     display: flex;
     align-items: center;
@@ -146,6 +157,7 @@
     grid-template-columns: repeat(1, 1fr);
     margin-top: 10px;
 }
+
 .menu-body a:hover {
     color: #000000;
 }
@@ -156,7 +168,7 @@
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
     grid-area: products;
-    align;
+
 }
 
 .card {
@@ -173,9 +185,15 @@
     height: 150px;
     object-fit: scale-down;
 }
+
 .card .freeshipping {
     color: green;
     font-weight: lighter;
+}
+
+.card a {
+    text-decoration: none;
+    color: black;
 }
 
 .footer {
@@ -189,35 +207,120 @@
 }
 
 @media (max-width: 575px) {
-    .body{
-        grid-template-areas: 
-        "navbar"
-        "menu"
-        "products"
-        "footer";
-        
+    .body {
+        grid-template-areas:
+            "navbar"
+            "menu"
+            "products"
+            "footer";
+
         grid-template-columns: repeat(1, 1fr);
         grid-template-rows: repeat (4, 1fr);
     }
+
+    .navbar {
+        padding: 15px 10px 15px 15px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
     .products {
         grid-template-columns: 1fr;
-        grid-template-rows: repeat(3 1fr);
+        grid-template-rows: repeat(3, 1fr);
+    }
+
+    .options {
+        display: none;
+    }
+
+    .accordion {
+        display: block;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        width: 200px;
+
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: hsl(120, 100%, 30%) !important;
+        box-shadow: none;
+        color: black;
+    }
+
+    .accordion-button {
+        color: black;
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .accordion-body {
+        background-color: hsl(61, 94%, 48%);
+        color: black;
+        text-decoration: none;
+    }
+
+    .accordion-body a {
+        color: black;
+        text-decoration: none;
+        font-size: 20px;
+    }
+
+    .accordion-body a:hover {
+        color: rgb(255, 255, 255);
+        font-size: 20px;
+    }
+
+    .menu {
+        background-image: url(/assets/img/fondo-body.jpg);
+    }
+
+    .menu-whole {
+        margin: 15px;
+    }
+
+    .menu-header {
+        margin: 0px 0px 20px 0px;
+    }
+
+    .menu-body {
+        font-size: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex-direction: row;
+
+    }
+
+    .accordion-body a:hover {
+        color: #ffffff;
     }
 }
 
+
+
 @media (min-width: 576px) {
-    .body{
-        grid-template-areas: 
-        "navbar navbar"
-        "menu products"
-        "menu products"
-        "footer footer";
-       
+    .body {
+        grid-template-areas:
+            "navbar navbar"
+            "menu products"
+            "menu products"
+            "footer footer";
+
         grid-template-columns: 1fr 3fr;
         grid-template-rows: auto auto;
     }
+
     .products {
-        grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat (auto, auto);
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        grid-row: auto;
+    }
+
+    .card {
+        margin: 15px;
     }
 }
